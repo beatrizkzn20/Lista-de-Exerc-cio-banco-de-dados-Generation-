@@ -1,0 +1,45 @@
+-- criação de do banco de dados serviço RH (atividade 1)
+CREATE DATABASE db_servico_rh;
+USE db_servico_rh;
+
+-- criação da tabela de colaboradores
+-- atributos escolhidos:nome,cargo, data_admisao,salario e departamento
+
+CREATE TABLE tb_colaboradores (
+id BIGINT auto_increment,
+nome VARCHAR(255) NOT NULL,
+cargo VARCHAR(100) NOT NULL,
+data_admissao DATE NOT NULL,
+salario DECIMAL(10, 2) NOT NULL,
+departamento VARCHAR(100),
+primary key(id)
+);
+
+-- inserção de Dados (Registros)
+INSERT INTO tb_colaboradores (nome,cargo,data_admissao,salario,departamento)
+VALUES ("Lara Brito", "Analista de RH", "2022-03-15", 3500.00, "Recursos Humanos");
+
+INSERT INTO tb_colaboradores (nome, cargo, data_admissao, salario, departamento) 
+VALUES ("Anthony Kenai", "Assistente Administrativo", "2023-01-10", 1850.00, "Administrativo");
+
+INSERT INTO tb_colaboradores (nome, cargo, data_admissao, salario, departamento) 
+VALUES ("Carolina Santana", "Gerente de Projetos", "2021-06-20", 7500.00, "TI");
+
+INSERT INTO tb_colaboradores (nome, cargo, data_admissao, salario, departamento) 
+VALUES ("Marcondes Severiano", "Estagiário", "2023-08-01", 1200.00, "Marketing");
+
+INSERT INTO tb_colaboradores (nome, cargo, data_admissao, salario, departamento) 
+VALUES ("Emily Regina", "Desenvolvedora Pleno", "2022-11-12", 5200.00, "TI");
+
+-- 4. SELECT: Salário maior que 2000
+SELECT * FROM tb_colaboradores WHERE salario > 2000;
+
+-- 5. SELECT: Salário menor que 2000
+SELECT * FROM tb_colaboradores WHERE salario < 2000;
+
+-- 6. Atualização de um registro
+-- Vamos atualizar o salário do João Pedro devido a uma promoção
+UPDATE tb_colaboradores SET salario = 2300.00 WHERE id = 2;
+
+-- Visualização final para conferir a atualização
+SELECT * FROM tb_colaboradores;

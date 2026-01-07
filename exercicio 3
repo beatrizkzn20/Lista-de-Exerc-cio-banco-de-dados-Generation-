@@ -1,0 +1,53 @@
+-- criação do banco de dados escola (atividade 3)
+CREATE DATABASE db_escola_hermom;
+USE db_escola_hermom;
+
+-- criação da tabela de estudantes
+-- atributos: nome, idade, turma, nota e data_nascimento
+CREATE TABLE tb_estudantes (
+    id BIGINT AUTO_INCREMENT,
+    nome VARCHAR(255) NOT NULL,
+    idade INT,
+    turma VARCHAR(50) NOT NULL,
+    nota DECIMAL(3, 1) NOT NULL,
+    data_nascimento DATE,
+    PRIMARY KEY (id)
+);
+
+-- inserção de 8 registros
+INSERT INTO tb_estudantes (nome, idade, turma, nota, data_nascimento) 
+VALUES ("Ryan Gabriel", 15, "9º Ano A", 8.5, "2009-05-12");
+
+INSERT INTO tb_estudantes (nome, idade, turma, nota, data_nascimento) 
+VALUES ("Aylla Sophia", 14, "9º Ano B", 6.2, "2010-02-28");
+
+INSERT INTO tb_estudantes (nome, idade, turma, nota, data_nascimento) 
+VALUES ("Enzo Gabriel", 15, "9º Ano A", 9.0, "2009-11-15");
+
+INSERT INTO tb_estudantes (nome, idade, turma, nota, data_nascimento) 
+VALUES ("Jade Sakura", 14, "9º Ano B", 5.5, "2010-08-04");
+
+INSERT INTO tb_estudantes (nome, idade, turma, nota, data_nascimento) 
+VALUES ("Yuri Vinicios", 16, "1º Ensino Médio", 7.8, "2008-03-22");
+
+INSERT INTO tb_estudantes (nome, idade, turma, nota, data_nascimento) 
+VALUES ("Aurora Victoria", 15, "9º Ano A", 4.0, "2009-07-30");
+
+INSERT INTO tb_estudantes (nome, idade, turma, nota, data_nascimento) 
+VALUES ("Anthony Kenai", 16, "1º Ensino Médio", 10.0, "2008-12-10");
+
+INSERT INTO tb_estudantes (nome, idade, turma, nota, data_nascimento) 
+VALUES ("Celina Beatriz", 14, "9º Ano B", 6.8, "2010-01-19");
+
+-- estudantes com nota MAIOR que 7.0
+SELECT * FROM tb_estudantes WHERE nota > 7.0;
+
+-- estudantes com nota MENOR que 7.0
+SELECT * FROM tb_estudantes WHERE nota < 7.0;
+
+-- atualização de um registro
+-- Corrigindo a nota da estudante Mariana após revisão de prova
+UPDATE tb_estudantes SET nota = 7.5 WHERE id = 2;
+
+-- Verificação final
+SELECT * FROM tb_estudantes;
