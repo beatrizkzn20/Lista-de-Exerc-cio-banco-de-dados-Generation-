@@ -1,0 +1,71 @@
+-- criação do banco de dados (questao 4) Açougue
+CREATE DATABASE db_cidade_das_carnes;
+USE db_cidade_das_carnes;
+
+-- criação da tabela de categorias
+-- Atributos: tipo (Bovino, Suíno, etc) e refrigeracao (se precisa de freezer ou balcão)
+CREATE TABLE tb_categorias (
+    id BIGINT AUTO_INCREMENT,
+    tipo VARCHAR(255) NOT NULL,
+    refrigeracao VARCHAR(255) NOT NULL,
+    PRIMARY KEY (id)
+);
+
+-- criação da tabela de produtos
+-- Atributos: nome, valor, peso_estoque (em kg), validade
+CREATE TABLE tb_produtos (
+    id BIGINT AUTO_INCREMENT,
+    nome VARCHAR(255) NOT NULL,
+    valor DECIMAL(8,2) NOT NULL,
+    peso_estoque DECIMAL(8,2) NOT NULL,
+    validade DATE NOT NULL,
+    categoria_id BIGINT,
+    PRIMARY KEY (id),
+    FOREIGN KEY (categoria_id) REFERENCES tb_categorias(id)
+);
+
+-- inserção de 5 registros na tb_categorias
+INSERT INTO tb_categorias (tipo, refrigeracao) VALUES 
+('Bovino', 'Congelado'),
+('Aves', 'Resfriado'),
+('Suíno', 'Resfriado'),
+('Embutidos', 'Resfriado'),
+('Kits Churrasco', 'Congelado');
+
+-- inserção de 8 registros na tb_produtos
+INSERT INTO tb_produtos (nome, valor, peso_estoque, validade, categoria_id) VALUES 
+('Picanha Argentina', 120.00, 15.5, '2026-05-10', 1),
+('Asinha de Frango', 22.00, 40.0, '2026-03-15', 2),
+('Costela Suína', 45.00, 20.0, '2026-04-20', 3),
+('Coração de Frango', 35.90, 10.0, '2026-02-28', 2),
+('Linguiça Toscana', 28.00, 50.0, '2026-06-01', 4),
+('Filé Mignon', 85.00, 12.0, '2026-05-05', 1),
+('Kit Família Premium', 180.00, 5.0, '2026-04-12', 5),
+('Cupim Bovino', 55.00, 25.0, '2026-07-20', 1);
+
+-- SELECT: Produtos com valor maior que R$ 50,00
+SELECT * FROM tb_produtos WHERE valor > 50.00;
+
+-- SELECT: Produtos com valor no intervalo R$ 50,00 e R$ 150,00
+SELECT * FROM tb_produtos WHERE valor BETWEEN 50.00 AND 150.00;
+
+-- SELECT: Produtos que possuam a letra C no nome
+SELECT * FROM tb_produtos WHERE nome LIKE '%C%';
+
+-- SELECT: INNER JOIN entre produtos e categorias
+SELECT 
+    p.nome AS Produto, 
+    p.valor AS Preco, 
+    c.tipo AS Categoria,
+    c.refrigeracao AS Armazenamento
+FROM tb_produtos p
+INNER JOIN tb_categorias c ON c.id = p.categoria_id;
+
+-- SELECT: INNER JOIN filtrando por uma categoria específica (Aves)
+SELECT 
+    p.nome AS Produto, 
+    p.valor AS Preco, 
+    c.tipo AS Categoria 
+FROM tb_produtos p
+INNER JOIN tb_categorias c ON c.id = p.categoria_id
+WHERE c.tipo = 'Aves';

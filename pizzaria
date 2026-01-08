@@ -1,0 +1,61 @@
+-- criação do banco de dados (questão 2) serviço de uma pizzaria
+CREATE DATABASE db_pizzaria_legal;
+USE db_pizzaria_legal;
+
+-- criação da tabela tb_categorias
+-- Criamos primeiro pois ela não possui chaves estrangeiras.
+CREATE TABLE tb_categorias (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    tipo VARCHAR(50) NOT NULL, -- Ex: Salgada, Doce, Vegana
+    tamanho_padrao VARCHAR(50) -- Ex: Broto, Grande, Gigante
+);
+
+-- criação da tabela tb_pizzas
+CREATE TABLE tb_pizzas (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    ingredientes VARCHAR(255),
+    valor DECIMAL(8, 2), -- 8 dígitos no total, 2 após a vírgula
+    massa VARCHAR(50),
+    categoria_id BIGINT,
+    CONSTRAINT fk_pizzas_categorias FOREIGN KEY (categoria_id) REFERENCES tb_categorias(id)
+);
+
+-- inserindo 5 registros na tb_categorias
+INSERT INTO tb_categorias (tipo, tamanho_padrao) VALUES 
+('Clássica', 'Grande'),
+('Especial', 'Grande'),
+('Doce', 'Broto'),
+('Vegana', 'Grande'),
+('Premium', 'Gigante');
+
+-- inserindo 8 registros na tb_pizzas
+INSERT INTO tb_pizzas (nome, ingredientes, valor, massa, categoria_id) VALUES 
+('Mussarela', 'Molho, mussarela e orégano', 42.00, 'Tradicional', 1),
+('Calabresa', 'Molho, calabresa e cebola', 48.00, 'Fina', 1),
+('Marguerita', 'Molho, mussarela, manjericão', 55.00, 'Tradicional', 1),
+('Chocolate com Morango', 'Chocolate ao leite e morangos', 45.00, 'Doce', 3),
+('Shimeji Veggie', 'Shimeji e queijo vegano', 65.00, 'Integral', 4),
+('Camarão Premium', 'Camarão, catupiry e alho frito', 89.90, 'Tradicional', 5),
+('Frango com Catupiry', 'Frango desfiado e catupiry', 52.00, 'Tradicional', 2),
+('Moda da Casa', 'Tudo que tem direito', 75.00, 'Grossa', 5);
+
+-- SELECT: Valor MAIOR que R$ 45,00
+SELECT * FROM tb_pizzas WHERE valor > 45.00;
+
+--  SELECT: Valor entre R$ 50,00 e R$ 100,00
+SELECT * FROM tb_pizzas WHERE valor BETWEEN 50.00 AND 100.00;
+
+-- SELECT: Pizzas com a letra 'M' no nome
+SELECT * FROM tb_pizzas WHERE nome LIKE '%M%';
+
+-- SELECT INNER JOIN: Unindo as duas tabelas
+SELECT tb_pizzas.nome, tb_pizzas.valor, tb_categorias.tipo, tb_categorias.tamanho_padrao
+FROM tb_pizzas
+INNER JOIN tb_categorias ON tb_categorias.id = tb_pizzas.categoria_id;
+
+-- SELECT INNER JOIN: Filtrando por uma categoria específica (Ex: Doces)
+SELECT tb_pizzas.nome, tb_pizzas.valor, tb_categorias.tipo
+FROM tb_pizzas
+INNER JOIN tb_categorias ON tb_categorias.id = tb_pizzas.categoria_id
+WHERE tb_categorias.tipo = 'Doce';

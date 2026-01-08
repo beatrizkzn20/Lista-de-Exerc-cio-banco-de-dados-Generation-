@@ -1,0 +1,68 @@
+-- criação do banco de dados (questão 3) serviço de farmacia
+CREATE DATABASE db_farmacia_bem_estar;
+USE db_farmacia_bem_estar;
+
+-- criação da tabela de categorias (Lado '1' da relação)
+CREATE TABLE tb_categorias (
+    id BIGINT AUTO_INCREMENT,
+    departamento VARCHAR(255) NOT NULL,
+    receita_obrigatoria BOOLEAN NOT NULL,
+    PRIMARY KEY (id)
+);
+
+-- criação da tabela de produtos (Lado 'N' da relação)
+CREATE TABLE tb_produtos (
+    id BIGINT AUTO_INCREMENT,
+    nome VARCHAR(255) NOT NULL,
+    valor DECIMAL(8,2) NOT NULL,
+    estoque INT NOT NULL,
+    marca VARCHAR(255),
+    categoria_id BIGINT,
+    PRIMARY KEY (id),
+    FOREIGN KEY (categoria_id) REFERENCES tb_categorias(id)
+);
+
+-- inserção de registros na tb_categorias
+INSERT INTO tb_categorias (departamento, receita_obrigatoria) VALUES 
+('Medicamentos', true),
+('Cosméticos', false),
+('Higiene Pessoal', false),
+('Suplementos', false),
+('Infantil', false);
+
+-- inserção de registros na tb_produtos
+INSERT INTO tb_produtos (nome, valor, estoque, marca, categoria_id) VALUES 
+('Amoxicilina', 65.00, 50, 'Generico', 1),
+('Protetor Solar FPS 60', 89.90, 20, 'La Roche', 2),
+('Shampoo Anticaspa', 35.50, 100, 'Clear', 3),
+('Whey Protein', 150.00, 15, 'Max Titanium', 4),
+('Fralda Pâmper G', 75.00, 40, 'Pampers', 5),
+('Creme Dental', 12.00, 200, 'Colgate', 3),
+('Vitamina C', 25.00, 60, 'Cebion', 4),
+('Dipirona Monoidratada', 8.50, 300, 'EMS', 1);
+
+-- SELECT: Produtos com valor maior que R$ 50,00
+SELECT * FROM tb_produtos WHERE valor > 50.00;
+
+-- SELECT: Produtos com valor entre R$ 5,00 e R$ 60,00
+SELECT * FROM tb_produtos WHERE valor BETWEEN 5.00 AND 60.00;
+
+-- SELECT: Produtos que possuam a letra C no nome
+SELECT * FROM tb_produtos WHERE nome LIKE '%C%';
+
+-- SELECT: INNER JOIN entre tb_produtos e tb_categorias
+SELECT 
+    p.nome AS Produto, 
+    p.valor AS Preco, 
+    c.departamento AS Categoria 
+FROM tb_produtos p
+INNER JOIN tb_categorias c ON c.id = p.categoria_id;
+
+-- SELECT: INNER JOIN filtrando por uma categoria específica (Cosméticos)
+SELECT 
+    p.nome AS Produto, 
+    p.valor AS Preco, 
+    c.departamento AS Categoria 
+FROM tb_produtos p
+INNER JOIN tb_categorias c ON c.id = p.categoria_id
+WHERE c.departamento = 'Cosméticos';

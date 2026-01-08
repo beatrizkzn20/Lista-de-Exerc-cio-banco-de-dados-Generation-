@@ -1,0 +1,61 @@
+-- criação do banco de dados (questão 1) serviço de um Games Online
+CREATE DATABASE db_generation_game_online;
+USE db_generation_game_online;
+
+-- criação da tabela tb_classes (Sempre criar a tabela "pai" primeiro)
+CREATE TABLE tb_classes (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nome_classe VARCHAR(50) NOT NULL,
+    tipo_dano VARCHAR(50), -- Ex: Físico, Mágico, Veneno
+    raridade VARCHAR(50)   -- Ex: Comum, Rara, Lendária
+);
+
+-- criação da tabela tb_personagens
+CREATE TABLE tb_personagens (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    nivel INT,
+    ataque INT,
+    defesa INT,
+    classe_id BIGINT,
+    CONSTRAINT fk_personagens_classes FOREIGN KEY (classe_id) REFERENCES tb_classes(id)
+);
+
+-- inserindo 5 registros na tb_classes
+INSERT INTO tb_classes (nome_classe, tipo_dano, raridade) VALUES 
+('Guerreiro', 'Físico', 'Comum'),
+('Mago', 'Mágico', 'Rara'),
+('Arqueiro', 'Físico', 'Incomum'),
+('Assassino', 'Crítico', 'Épica'),
+('Clérigo', 'Sagrado', 'Lendária');
+
+-- inserindo 8 registros na tb_personagens
+INSERT INTO tb_personagens (nome, nivel, ataque, defesa, classe_id) VALUES 
+('Arthur', 50, 2500, 1500, 1),
+('Morgana', 60, 3000, 800, 2),
+('Legolas', 45, 2200, 1200, 3),
+('Akali', 55, 3500, 900, 4),
+('Uther', 70, 1800, 2500, 5),
+('Catarina', 40, 2800, 1100, 4),
+('Cedric', 30, 1500, 1900, 1),
+('Diana', 65, 3200, 1300, 2);
+
+-- SELECT: Ataque maior que 2000
+SELECT * FROM tb_personagens WHERE ataque > 2000;
+
+-- SELECT: Defesa entre 1000 e 2000
+SELECT * FROM tb_personagens WHERE defesa BETWEEN 1000 AND 2000;
+
+-- SELECT: Personagens com a letra 'C' no nome
+SELECT * FROM tb_personagens WHERE nome LIKE '%C%';
+
+-- SELECT INNER JOIN: Unindo as duas tabelas
+SELECT nome, nivel, ataque, defesa, tb_classes.nome_classe 
+FROM tb_personagens 
+INNER JOIN tb_classes ON tb_classes.id = tb_personagens.classe_id;
+
+-- SELECT INNER JOIN: Filtrando por uma classe específica (Ex:guerreiro)
+SELECT nome, nivel, ataque, defesa, tb_classes.nome_classe 
+FROM tb_personagens 
+INNER JOIN tb_classes ON tb_classes.id = tb_personagens.classe_id
+WHERE tb_classes.nome_classe = 'Guerreiro';
